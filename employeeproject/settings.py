@@ -11,8 +11,6 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
-import os
-import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,15 +25,9 @@ SECRET_KEY = 'django-insecure-v6oy=ptb_l(m97(-p0fjr1uykkp!^%02^2&^afu%x8*r^(tap=
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 ALLOWED_HOSTS = [
-    'localhost',
-    '127.0.0.1',
+  "*"
 ]
 
-render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
-
-if render_host:
-    ALLOWED_HOSTS.append(render_host)
-# Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -90,10 +82,6 @@ DATABASES = {
     }
 }
 
-if os.environ.get('DATABASE_URL'):
-    DATABASES['default'] = dj_database_url.config(
-        conn_max_age=600
-    )
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
